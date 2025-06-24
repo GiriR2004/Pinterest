@@ -1,5 +1,5 @@
 // HomePage.jsx
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 
 
 const dummyPins = [
@@ -14,7 +14,7 @@ const dummyPins = [
   { id: 9, src: 'https://tse1.mm.bing.net/th?id=OIP.U4TLSjcnScG3Fkd1pHSnyQHaE8&pid=Api&P=0&h=220', alt: 'Architecture' },
   { id: 10, src: 'https://quotefancy.com/media/wallpaper/3840x2160/6361186-George-Bernard-Shaw-Quote-Life-isn-t-about-finding-yourself-Life.jpg', alt: 'Quotes' },
   { id: 11, src: 'https://i.etsystatic.com/58439176/c/1001/1001/0/122/il/3375a3/6927410490/il_800x800.6927410490_1gm6.jpg', alt: 'Vintage' },
-  { id: 12, src:   'https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg?cs=srgb&dl=automobile-automotive-car-358070.jpg&fm=jpg', alt: 'Cars' },
+  { id: 12, src: 'https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg?cs=srgb&dl=automobile-automotive-car-358070.jpg&fm=jpg', alt: 'Cars' },
   { id: 13, src: 'https://tse4.mm.bing.net/th?id=OIP.D9iNrk6zJ5BgCw_wUZxepgHaEO&pid=Api&P=0&h=220', alt: 'Abstract' },
   { id: 14, src: 'https://tse2.mm.bing.net/th?id=OIP.ceX4ao7S-DlkKW8laTsjlgHaE8&pid=Api&P=0&h=220', alt: 'Water' },
   { id: 15, src: 'https://static.vecteezy.com/system/resources/previews/024/448/956/non_2x/space-wallpaper-banner-background-stunning-view-of-a-cosmic-galaxy-with-planets-and-space-objects-elements-of-this-image-furnished-by-nasa-generate-ai-free-photo.jpg', alt: 'Space' },
@@ -22,46 +22,11 @@ const dummyPins = [
   { id: 18, src: 'https://wallpapercave.com/wp/wp2819443.jpg', alt: 'Inspiration' },
 ];
 
-// HomePage Component
 const App = () => {
-  
-  const [activePinId, setActivePinId] = useState(null);
-  const pinRefs = useRef({}); 
-
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-     
-      if (activePinId !== null) {
-        const activePinElement = pinRefs.current[activePinId];
-        if (activePinElement && !activePinElement.contains(event.target)) {
-          setActivePinId(null); 
-        }
-      }
-    };
-
- 
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('touchstart', handleClickOutside);
-
-   
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-    };
-  }, [activePinId]); 
-
-  const handlePinClick = (id, event) => {
-    
-    event.stopPropagation();
-    setActivePinId(activePinId === id ? null : id);
-  };
-
   return (
     <div className="flex-1 overflow-y-auto pb-8 md:ml-16 font-sans">
 
       <div className="fixed top-0 left-0 right-0 z-10 bg-white flex items-center justify-between p-4 shadow-md md:pl-20">
-       
         <div className="md:hidden">
           <svg
             className="w-8 h-8 text-red-600"
@@ -69,7 +34,7 @@ const App = () => {
             viewBox="0 0 24 24"
             aria-hidden="true"
           >
-          
+            <path fillRule="evenodd" d="M3 5a1 1 0 011-1h16a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h16a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h16a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
           </svg>
         </div>
         <div className="flex-1 max-w-2xl mx-4">
@@ -87,36 +52,34 @@ const App = () => {
           </div>
         </div>
         <div className="flex items-center space-x-2">
-        
           <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center font-bold cursor-pointer hover:bg-gray-400">
             G
           </div>
         </div>
       </div>
 
-      <div className="pt-24 px-4 sm:px-6 md:px-8 lg:px-10"> 
+      <div className="pt-24 px-4 sm:px-6 md:px-8 lg:px-10">
         <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 gap-4">
           {dummyPins.map((pin) => (
-            <div 
-              key={pin.id} 
-              ref={el => pinRefs.current[pin.id] = el} 
-              className="mb-4 break-inside-avoid-column relative" 
-              onClick={(e) => handlePinClick(pin.id, e)} 
+            <div
+              key={pin.id}
+              className="mb-4 break-inside-avoid-column relative group"
             >
-              <div className="rounded-lg overflow-hidden shadow-md group hover:shadow-lg transition-shadow duration-300">
+              {/* Added a custom white shadow class on hover */}
+              <div className="rounded-lg overflow-hidden shadow-md group-hover:shadow-lg group-hover:shadow-white transition-shadow duration-300">
                 <img
                   src={pin.src}
                   alt={pin.alt}
-                  className="w-full h-auto object-cover rounded-lg transform group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-auto object-cover rounded-lg transition-transform duration-300"
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = `https://placehold.co/300x${Math.floor(Math.random() * 300) + 300}/D3D3D3/000000?text=Image+Error`;
                   }}
                 />
-                
-                <div 
-                  className={`absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-between p-3 transition-opacity duration-300 
-                    ${activePinId === pin.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+
+                {/* Overlay with options - visible on group hover, no black background */}
+                <div
+                  className={`absolute inset-0 bg-transparent flex flex-col justify-between p-3 transition-opacity duration-300 opacity-0 group-hover:opacity-100`}
                 >
                   <div className="flex justify-end">
                     <button className="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold hover:bg-red-700">
